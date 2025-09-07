@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="project_details.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html">← Back to Portfolio</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="project-details">
+            <h1 id="project-title"></h1>
+            <div class="main-image-wrapper">
+                <button id="prevBtn" class="slider-button">&#8592;</button>
+                <img id="project-main-image" src="" alt="Project Image" class="main-image">
+                <button id="nextBtn" class="slider-button">&#8594;</button>
+            </div>
+            <div class="gallery-slider-wrapper">
+                <button id="galleryPrevBtn" class="gallery-arrow">&#8592;</button>
+                <div id="project-gallery" class="gallery" style="margin-top:0;display:flex;align-items:center;"></div>
+                <button id="galleryNextBtn" class="gallery-arrow">&#8594;</button>
+            </div>
+            <p id="project-description"></p>
+            <h3>Project Details</h3>
+            <ul id="project-details-list"></ul>
+            <h3>Technologies Used</h3>
+            <ul id="project-technologies-list"></ul>
+        </section>
+    </main>
+
+    <script>
+        // Data for each project
+        const projectsData = {
+            sales: {
+                title: "SALES PROFIT & CUSTOMER METRICS DASHBOARD",
+                description: "This project transformed raw sales and customer data into an interactive Excel dashboard. It highlights sales growth, profit distribution, and customer contributions, helping managers track KPIs, identify high-value customers, and monitor revenue trends. Using pivot tables and advanced charts, the dashboard combines detailed analysis with a clear overview for strategic planning.",
+                image: "photo/first project cover.png",
+                details: [
+                    "Analysis of total sales and profit distribution over time.",
+                    "Comparison of customer performance metrics and contributions.",
+                    "Monthly revenue growth and profitability insights.",
+                    "KPI tracking to support data-driven decisions."
+                ],
+                technologies: [
+                    "Excel (Pivot Tables, Charts, Formulas)",
+                    "Data Cleaning & Transformation",
+                    "Data Visualization & Reporting"
+                ],
+                gallery: [
+                    "photo/first project cover.png",
+                    "photo/first porject 1.jpg",
+                    "photo/first project 2.jpg",
+                    "photo/first project 3.jpg",
+                    "photo/first project 4.jpg",
+                    "photo/first project 5.jpg",
+                    "photo/first project 6.jpg"
+                ]
+            },
+            customer: {
+                title: "Regional & Product Sales Distribution Dashboard",
+                description: "An interactive Excel dashboard that visualizes sales by region, product, and customer. It compares results with targets, tracks weekly trends, and reveals top products and key customers to support data-driven planning. The dashboard helps managers spot performance gaps and act quickly on new opportunities.",
+                image: "photo/second project cover.png",
+                details: [
+                    "Monthly sales vs. target comparison.",
+                    "Weekly sales trend analysis.",
+                    "Identification of top 10 products and top 3 customers.",
+                    "Regional and country-based sales distribution.",
+                    "Visual reporting for quick decision-making."
+
+                ],
+                technologies: [
+                    "Excel (Pivot Tables, Slicers, Charts, Conditional Formatting)",
+                    "Data Cleaning & Transformation",
+                    "Dashboard Design & Data Visualization"
+                ],
+                gallery: [
+                    "photo/second project cover.png",
+                    "photo/second project 6.jpg",
+                    "photo/second project 5.jpg",
+                    "photo/second project 4.jpg",
+                    "photo/second project 3.jpg",
+                    "photo/second project 2.jpg",
+                    "photo/second project 1.jpg",
+                
+                ]
+            },
+            epidemic: {
+                title: "Sales Trends & Performance Dashboard",
+                description: "An Excel dashboard built to analyze sales trends and revenue performance. It uncovers seasonal patterns, ranks top-selling products, and provides clear KPIs for smarter business decisions. The dashboard also allows dynamic filtering to compare performance across products, regions, or time periods, making it a powerful tool for monitoring growth and identifying opportunities.",
+                image: "photo/Screenshot (72).png",
+                details: [
+                    "Trend analysis of sales performance over time.",
+                    "Identification of top-selling products.",
+                    "Revenue growth and seasonal patterns.",
+                    "Dynamic filtering for deeper insights (by product, region, or time).",
+                    "Clear KPI reporting for business tracking."
+                ],
+                technologies: [
+                    "Excel (Pivot Tables, Slicers, Charts, Conditional Formatting)",
+                    "Data Cleaning & Transformation",
+                    "Dashboard Design & Data Visualization"
+                ],
+                gallery: [
+                    "photo/third project cover.png",
+                    "photo/third project 1.jpg",
+                    "photo/third project 2.jpg",
+                    "photo/third project 3.jpg",
+                    "photo/third project 4.jpg",
+                ]
+            }
+        };
+
+        function displayProject() {
+            // Get the project name from the URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const projectName = urlParams.get('project');
+
+            if (projectName && projectsData[projectName]) {
+                const project = projectsData[projectName];
+                let currentIndex = 0;
+                let galleryStart = 0;
+                const galleryVisibleCount = 3;
+                const mainImage = document.getElementById('project-main-image');
+                const gallery = document.getElementById('project-gallery');
+                const prevBtn = document.getElementById('prevBtn');
+                const nextBtn = document.getElementById('nextBtn');
+                const galleryPrevBtn = document.getElementById('galleryPrevBtn');
+                const galleryNextBtn = document.getElementById('galleryNextBtn');
+
+                function updateMainImage(index) {
+                    if (mainImage.src !== project.gallery[index]) {
+                        mainImage.style.opacity = 0;
+                        setTimeout(() => {
+                            currentIndex = index;
+                            mainImage.src = project.gallery[index];
+                            mainImage.alt = project.title + ' image';
+                            mainImage.style.opacity = 1;
+                            // Highlight selected thumbnail
+                            Array.from(gallery.children).forEach((img, i) => {
+                                img.style.borderColor = (galleryStart + i) === index ? 'var(--accent-color)' : 'transparent';
+                            });
+                        }, 300);
+                    }
+                }
+
+                function renderGallery(direction) {
+                    if (direction) {
+                        gallery.style.transition = 'transform 0.4s cubic-bezier(.4,0,.2,1)';
+                        gallery.style.transform = `translateX(${direction === 'right' ? '-140px' : '140px'})`;
+                        setTimeout(() => {
+                            gallery.style.transition = '';
+                            gallery.style.transform = 'translateX(0)';
+                            gallery.innerHTML = '';
+                            for (let i = galleryStart; i < Math.min(galleryStart + galleryVisibleCount, project.gallery.length); i++) {
+                                const img = document.createElement('img');
+                                img.src = project.gallery[i];
+                                img.alt = 'Gallery image for ' + project.title;
+                                img.style.cursor = 'pointer';
+                                img.addEventListener('click', () => updateMainImage(i));
+                                if (i === currentIndex) img.style.borderColor = 'var(--accent-color)';
+                                gallery.appendChild(img);
+                            }
+                            document.getElementById('galleryPrevBtn').style.display = galleryStart > 0 ? 'inline-flex' : 'none';
+                            document.getElementById('galleryNextBtn').style.display = (galleryStart + galleryVisibleCount < project.gallery.length) ? 'inline-flex' : 'none';
+                        }, 400);
+                        return;
+                    }
+                    gallery.innerHTML = '';
+                    for (let i = galleryStart; i < Math.min(galleryStart + galleryVisibleCount, project.gallery.length); i++) {
+                        const img = document.createElement('img');
+                        img.src = project.gallery[i];
+                        img.alt = 'Gallery image for ' + project.title;
+                        img.style.cursor = 'pointer';
+                        img.addEventListener('click', () => updateMainImage(i));
+                        if (i === currentIndex) img.style.borderColor = 'var(--accent-color)';
+                        gallery.appendChild(img);
+                    }
+                    document.getElementById('galleryPrevBtn').style.display = galleryStart > 0 ? 'inline-flex' : 'none';
+                    document.getElementById('galleryNextBtn').style.display = (galleryStart + galleryVisibleCount < project.gallery.length) ? 'inline-flex' : 'none';
+                }
+
+                // Initial main image and gallery
+                updateMainImage(0);
+                renderGallery();
+
+                // Gallery slider functionality
+                galleryPrevBtn.addEventListener('click', () => {
+                    galleryStart = Math.max(0, galleryStart - 1);
+                    renderGallery('left');
+                });
+                galleryNextBtn.addEventListener('click', () => {
+                    if (galleryStart + galleryVisibleCount < project.gallery.length) {
+                        galleryStart++;
+                        renderGallery('right');
+                    }
+                });
+
+                // Main image slider functionality
+                prevBtn.addEventListener('click', () => {
+                    let newIndex = currentIndex - 1;
+                    if (newIndex < 0) newIndex = project.gallery.length - 1;
+                    updateMainImage(newIndex);
+                    // Adjust gallery window if needed
+                    if (newIndex < galleryStart) {
+                        galleryStart = newIndex;
+                        renderGallery();
+                    } else if (newIndex >= galleryStart + galleryVisibleCount) {
+                        galleryStart = newIndex - galleryVisibleCount + 1;
+                        renderGallery();
+                    }
+                });
+                nextBtn.addEventListener('click', () => {
+                    let newIndex = currentIndex + 1;
+                    if (newIndex >= project.gallery.length) newIndex = 0;
+                    updateMainImage(newIndex);
+                    // Adjust gallery window if needed
+                    if (newIndex < galleryStart) {
+                        galleryStart = newIndex;
+                        renderGallery();
+                    } else if (newIndex >= galleryStart + galleryVisibleCount) {
+                        galleryStart = newIndex - galleryVisibleCount + 1;
+                        renderGallery();
+                    }
+                });
+
+                // Set project title and description
+                document.getElementById('project-title').textContent = project.title;
+                document.getElementById('project-description').textContent = project.description;
+
+                // Populate details list
+                const detailsList = document.getElementById('project-details-list');
+                detailsList.innerHTML = '';
+                project.details.forEach(detail => {
+                    const li = document.createElement('li');
+                    li.textContent = detail;
+                    detailsList.appendChild(li);
+                });
+
+                // Populate technologies list
+                const technologiesList = document.getElementById('project-technologies-list');
+                technologiesList.innerHTML = '';
+                project.technologies.forEach(tech => {
+                    const li = document.createElement('li');
+                    li.textContent = tech;
+                    technologiesList.appendChild(li);
+                });
+
+            } else {
+                // If no project is found, show a message
+                const projectDetailsSection = document.querySelector('.project-details');
+                projectDetailsSection.innerHTML = "<h1>Project not found.</h1><p>Please go back to the portfolio and select a valid project.</p>";
+            }
+        }
+
+        // Run the function when the page loads
+        document.addEventListener('DOMContentLoaded', displayProject);
+    </script>
+</body>
+</html>

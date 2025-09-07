@@ -1,0 +1,579 @@
+/* Define colors as variables for easy customization */
+:root {
+    --primary-color: #0F1035;
+    --secondary-color: #365486;
+    --standOut-color: #559ed6;
+    --accent-color: #7FC7D9;
+    --light-color: #DCF2F1;
+    --white-color: #ffffff;
+}
+
+/* Basic body and font styles */
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(120deg, var(--light-color) 60%, var(--accent-color) 100%);
+    color: var(--primary-color);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+    text-align: left;
+    direction: ltr;
+}
+
+/* Header and navigation styles */
+header {
+    background-color: var(--primary-color);
+    color: var(--light-color);
+    padding: 1rem 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 1.5rem; /* Adjust margin for LTR */
+}
+
+nav ul li a {
+    color: var(--light-color);
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.3s;
+    position: relative;
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -4px;
+    width: 100%;
+    height: 2px;
+    background: var(--accent-color);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+}
+
+nav ul li a:hover::after, nav ul li a.active::after {
+    transform: scaleX(1);
+}
+
+nav ul li a:hover {
+    color: var(--accent-color);
+}
+
+/* General section styles */
+section {
+    padding: 6rem 2rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h2 {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+    text-align: center;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: var(--secondary-color);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* Apply h2 styles to the h3 in the 'about' section for the skills heading */
+#about h3 {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+    text-align: center;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+#about h3::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: var(--secondary-color);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* Style for skill icons */
+.skill-group h4 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.skill-group h4 svg {
+    width: 32px;
+    height: 32px;
+    fill: var(--primary-color);
+    transition: fill 0.3s; /* Add transition for smooth hover effect */
+}
+
+/* Hero section styles */
+.hero {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 100vh;
+    text-align: left;
+    gap: 2rem;
+    padding-top: 10rem;
+}
+
+.hero-content {
+    flex-grow: 1;
+    text-align: left; /* Align text to the left for LTR */
+}
+
+.hero-content h1 {
+    font-size: clamp(2rem, 5vw, 4rem);
+    margin: 0;
+    color: var(--primary-color);
+}
+
+.hero-content p {
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    color: var(--secondary-color);
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: var(--secondary-color);
+    color: var(--light-color);
+    padding: 0.75rem 2.5rem;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    box-shadow: 0 2px 8px rgba(127, 199, 217, 0.15);
+}
+
+.cta-button:hover {
+    background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+    transform: scale(1.05);
+    box-shadow: 0 8px 24px rgba(127, 199, 217, 0.25);
+}
+
+/* The container for the image and its backgrounds */
+.hero-image-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem; /* Space between image and button */
+}
+
+.hero-image {
+    position: relative; /* Establish positioning context */
+    width: 300px;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Style for the irregular organic shape behind the image */
+.hero-image::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: var(--secondary-color);
+    /* A complex border-radius to create an organic, non-regular shape */
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    z-index: -2; /* Place it at the back */
+}
+
+/* Style for the inner circle with the gradient pattern and white border */
+.hero-image::after {
+    content: '';
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    /* Using a combination of linear gradients to create subtle diagonal lines */
+    background-image:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+        linear-gradient(45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%),
+        linear-gradient(315deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 0, 10px 10px, 0 10px;
+    border: 3px solid var(--white-color); /* The white border around the circle */
+    border-radius: 50%;
+    z-index: -1; /* Place it between the organic shape and the image */
+}
+
+.hero-image img {
+    max-width: 250px; /* The size of the image itself */
+    height: auto;
+    border-radius: 50%;
+    z-index: 1; /* Ensure the image is on top of the background layers */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.4s;
+}
+
+.hero-image img:hover {
+    transform: scale(1.08) rotate(-2deg);
+}
+
+.download-btn {
+    background-color: var(--primary-color);
+    color: var(--light-color);
+    padding: 0.75rem 2.5rem;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(127, 199, 217, 0.15);
+}
+
+.download-btn:hover {
+    background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+    transform: scale(1.05);
+    box-shadow: 0 8px 24px rgba(127, 199, 217, 0.25);
+}
+
+/* "About Me" section styles */
+.about-me {
+    text-align: center;
+}
+
+/* Updated styles for the skills grid to show two columns */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Two columns, equal width */
+    gap: 2rem;
+    margin-top: 2rem;
+    text-align: left;
+}
+
+/* Media query for mobile to revert to a single column */
+@media (max-width: 768px) {
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.skill-group {
+    background-color: var(--white-color);
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s, color 0.3s;
+    /* background: rgba(255,255,255,0.85); */
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(127,199,217,0.15);
+}
+
+/* Hover effect on skills */
+.skill-group:hover {
+    background-color: var(--standOut-color);
+    color: var(--white-color);
+    transform: scale(1.03) translateY(-8px); /* Move the card up and scale */
+    box-shadow: 0 12px 32px rgba(54, 84, 134, 0.18); /* Enhance the shadow */
+}
+
+/* Change nested element colors on hover */
+.skill-group:hover h4,
+.skill-group:hover h5,
+.skill-group:hover ul,
+.skill-group:hover li {
+    color: var(--white-color);
+}
+
+.skill-group:hover svg {
+    fill: var(--white-color);
+}
+
+.skill-group h4 {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.skill-group h5 {
+    color: var(--secondary-color);
+    font-size: 1.1rem;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.skill-group ul {
+    list-style-type: disc;
+    padding-left: 20px;
+    margin: 0;
+    color: #555;
+}
+
+.skill-group li {
+    margin-bottom: 0.5rem;
+}
+
+
+/* "Education and Qualification" section styles (New) */
+.education {
+    text-align: center;
+}
+
+.qualification-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.qualification-card {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(127,199,217,0.15);
+}
+
+.qualification-card:hover {
+    background-color: var(--standOut-color);
+    transform: scale(1.03) translateY(-8px);
+    box-shadow: 0 12px 32px rgba(54, 84, 134, 0.18);
+}
+
+.qualification-card:hover h3,
+.qualification-card:hover p,
+.qualification-card:hover strong {
+    color: var(--white-color);
+}
+
+.qualification-card h3 {
+    color: var(--primary-color);
+    margin-top: 0;
+}
+
+.certificate-image {
+    width: 100%;
+    height: 200px; /* Fixed height for image container */
+    background-color: var(--accent-color);
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+    font-size: 1rem;
+    overflow: hidden; /* Ensure image fits */
+}
+
+.certificate-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* "Projects" section styles */
+.projects {
+    /* background-color: var(--accent-color); */
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.project-card {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(127,199,217,0.15);
+}
+
+.project-card:hover {
+    background-color: var(--standOut-color);
+    transform: scale(1.03) translateY(-8px);
+    box-shadow: 0 12px 32px rgba(54, 84, 134, 0.18);
+    color: var(--white-color);
+}
+
+.project-card .project-image {
+    width: 100%;
+    height: auto;
+    min-height: 200px;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    overflow: visible;
+    /* background-color: var(--secondary-color); */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--light-color);
+}
+
+.project-card .project-image img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 200px;
+    object-fit: contain;
+    box-shadow: 0 8px 24px rgba(54, 84, 134, 0.25), 0 1.5px 6px rgba(127, 199, 217, 0.12);
+    border-radius: 12px;
+    background: #fff;
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.project-card h3 {
+    color: var(--primary-color);
+}
+.project-card:hover h3 {
+    color: var(--white-color);
+}
+
+.project-link {
+    display: inline-block;
+    background-color: var(--secondary-color);
+    color: var(--light-color);
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 1rem;
+    transition: background-color 0.3s;
+    box-shadow: 0 2px 8px rgba(127, 199, 217, 0.15);
+}
+
+.project-link:hover {
+    background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+    transform: scale(1.05);
+    box-shadow: 0 8px 24px rgba(127, 199, 217, 0.25);
+}
+
+/* "Contact" section styles */
+.contact {
+    text-align: center;
+}
+
+/* New container to hold all four contact links */
+.contact-links-container {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.contact-item {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.contact-item a {
+    text-decoration: none;
+    color: var(--primary-color);
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contact-item a:hover {
+    transform: scale(1.1);
+}
+
+.contact-item img,
+.contact-item svg {
+    width: 48px;
+    height: 48px;
+    transition: transform 0.3s;
+}
+
+.contact-item a:hover img,
+.contact-item a:hover svg {
+    box-shadow: 0 0 16px var(--accent-color);
+    background: rgba(127,199,217,0.12);
+    border-radius: 50%;
+    transform: scale(1.1);
+}
+
+/* Footer styles */
+footer {
+    background-color: var(--primary-color);
+    color: var(--light-color);
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-top: 2rem;
+}
+
+/* --- Responsive Layout for Hero Section --- */
+.hero {
+    display: flex;
+    flex-direction: row; /* Default to row on desktop */
+    justify-content: center;
+    align-items: center;
+    text-align: left; /* Adjusted for LTR */
+    padding-top: 10rem;
+    padding-bottom: 4rem;
+}
+
+.hero-content {
+    flex: 1;
+    text-align: left; /* Align text to the left for LTR */
+}
+
+/* Media query for mobile devices */
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column; /* Revert to column on smaller screens */
+        text-align: center;
+        gap: 2rem;
+        padding-top: 8rem; /* Adjust padding for smaller screens */
+    }
+
+    .hero-content {
+        text-align: center; /* Center text on mobile */
+    }
+}
